@@ -55,6 +55,7 @@ class Bird:
         self.dir = 0
         self.image = load_image('bird_animation.png')
 
+
         self.Fly = Fly(self)
         self.state_machine = StateMachine(self.Fly, {self.Fly: {}})
 
