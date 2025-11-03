@@ -31,8 +31,13 @@ class Fly:
 
     def do(self):
         self.bird.frame = (self.bird.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 14
-        if get_time() - self.boy.wait_time > 3:
-            self.boy.state_machine.handle_state_event(('TIMEOUT', None))
+
+        self.bird.x += self.bird.dir * FLY_SPEED_PPS * game_framework.frame_time
+
+        if self.bird.x < 0:
+            self.bird.dir, self.bird.face_dir = 1, 1
+        elif self.bird.x > 1600:
+            self.bird.dir, self.bird.face_dir = -1, -1
 
     def draw(self):
         if self.bird.face_dir == 1: # right
