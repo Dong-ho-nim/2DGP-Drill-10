@@ -49,7 +49,7 @@ class Fly:
 class Bird:
     def __init__(self):
         self.x, self.y = 400, 300
-        self.h, self.w = 100, 50 # 크기 정하기
+        self.h, self.w = 100, 100 # 크기 정하기
         self.frame = 0
         self.face_dir = 1
         self.dir = 0
