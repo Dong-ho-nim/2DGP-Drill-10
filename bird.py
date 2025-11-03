@@ -63,4 +63,3 @@ class Bird:
 
     def draw(self):
         self.state_machine.draw()
-

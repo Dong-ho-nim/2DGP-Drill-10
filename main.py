@@ -1,11 +1,8 @@
 from pico2d import open_canvas, delay, close_canvas
-import game_world
-from bird import Bird
+import game_framework
+
+import play_mode as start_mode
 
 open_canvas(1600, 600)
-def enter():
-    for i in range(10):
-        bird = Bird()
-    game_world.add_object(bird)
+game_framework.run(start_mode)
 close_canvas()
-
