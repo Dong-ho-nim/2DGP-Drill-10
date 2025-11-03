@@ -11,6 +11,10 @@ RUN_SPEED_MPM = (Fly_SPEED_KMPH * 1000.0 / 60.0)
 RUN_SPEED_MPS = (Fly_SPEED_MPM / 60.0)
 RUN_SPEED_PPS = (Fly_SPEED_MPS * PIXEL_PER_METER)
 
+# Fly 날개짓
+TIME_PER_ACTION = 0.5
+ACTION_PER_TIME = 1.0 / TIME_PER_ACTION
+FRAMES_PER_ACTION = 8
 
 
 
@@ -20,17 +24,13 @@ class Fly:
         self.bird = bird
 
     def enter(self, e):
-        self.boy.wait_time = get_time()
-        self.boy.dir = 0
-
+        self.bird.dir = 1
 
     def exit(self, e):
-        if space_down(e):
-            self.boy.fire_ball()
-
+        pass
 
     def do(self):
-        self.boy.frame = (self.boy.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 8
+        self.bird.frame = (self.bir.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 8
         if get_time() - self.boy.wait_time > 3:
             self.boy.state_machine.handle_state_event(('TIMEOUT', None))
 
