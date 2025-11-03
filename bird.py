@@ -30,7 +30,7 @@ class Fly:
         pass
 
     def do(self):
-        self.bird.frame = (self.bird.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 14
+        self.bird.frame = (self.bird.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
 
         self.bird.x += self.bird.dir * FLY_SPEED_PPS * game_framework.frame_time
 
