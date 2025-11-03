@@ -30,15 +30,15 @@ class Fly:
         pass
 
     def do(self):
-        self.bird.frame = (self.bir.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 8
+        self.bird.frame = (self.bird.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % 14
         if get_time() - self.boy.wait_time > 3:
             self.boy.state_machine.handle_state_event(('TIMEOUT', None))
 
     def draw(self):
-        if self.boy.face_dir == 1: # right
-            self.boy.image.clip_draw(int(self.boy.frame) * 100, 300, 100, 100, self.boy.x, self.boy.y)
+        if self.bird.face_dir == 1: # right
+            self.bird.image.clip_composite_draw(int(self.bird.frame) * 183, 0, 183, 168, 0, '', self.bird.x, self.bird.y, self.bird.w, self.bird.h)
         else: # face_dir == -1: # left
-            self.boy.image.clip_draw(int(self.boy.frame) * 100, 200, 100, 100, self.boy.x, self.boy.y)
+            self.bird.image.clip_draw(int(self.bird.frame) * 183, 0, 183, 168, 0, 'v', self.bird.x, self.bird.y, self.bird.w, self.bird.h)
 
 
 class Bird:
