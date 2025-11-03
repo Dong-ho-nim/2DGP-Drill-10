@@ -41,9 +41,9 @@ class Fly:
 
     def draw(self):
         if self.bird.face_dir == 1: # right
-            self.bird.image.clip_composite_draw(int(self.bird.frame) * 183, 0, 183, 168, 0, '', self.bird.x, self.bird.y, self.bird.w, self.bird.h)
+            self.bird.image.clip_draw(int(self.bird.frame) * 183, 0, 183, 168, self.bird.x, self.bird.y, self.bird.w, self.bird.h)
         else: # face_dir == -1: # left
-            self.bird.image.clip_draw(int(self.bird.frame) * 183, 0, 183, 168, 0, 'v', self.bird.x, self.bird.y, self.bird.w, self.bird.h)
+            self.bird.image.clip_composite_draw(int(self.bird.frame) * 183, 0, 183, 168, 0, 'h', self.bird.x, self.bird.y, self.bird.w, self.bird.h)
 
 
 class Bird:
